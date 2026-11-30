@@ -74,8 +74,8 @@ class AlarmService : Service() {
                 it.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 800, 800), 0))
             }
         }
-        // Ouvre l'écran d'alarme si possible (sinon la notification plein écran s'en charge).
-        runCatching { startActivity(ringIntent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        // Ouvre l'écran d'alarme en plein écran, même appareil déverrouillé (voir FullScreenHelper).
+        FullScreenHelper.launch(this, ringIntent(this))
 
         handler.removeCallbacks(autoStop)
         handler.postDelayed(autoStop, AUTO_STOP_MS)

@@ -56,7 +56,10 @@ class TimerPage(private val activity: MainActivity, private val root: View) : Pa
         s.setOnValueChangedListener(listener)
 
         startBtn.setOnClickListener {
-            if (state.mode == TimerState.Mode.RUNNING) state.pause(activity) else state.start(activity)
+            if (state.mode == TimerState.Mode.RUNNING) state.pause(activity) else {
+                state.start(activity)
+                FullScreenHelper.askIfNeeded(activity)
+            }
             refresh()
         }
         resetBtn.setOnClickListener {

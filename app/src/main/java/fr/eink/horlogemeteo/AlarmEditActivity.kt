@@ -88,6 +88,7 @@ class AlarmEditActivity : Activity() {
         }
 
         askNotificationPermission()
+        FullScreenHelper.askIfNeeded(this)
     }
 
     override fun onPause() {

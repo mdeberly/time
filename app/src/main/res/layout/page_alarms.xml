@@ -27,6 +27,18 @@
             android:orientation="vertical" />
 
         <TextView
+            android:id="@+id/overlay_warning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_pressable"
+            android:padding="12dp"
+            android:text="⚠ Pour que l'alarme s'affiche en plein écran même appareil déverrouillé, autorisez « Afficher par-dessus les autres applis » (toucher ici)."
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/exact_alarm_warning"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -37,6 +37,12 @@ class AlarmsPage(private val activity: MainActivity, private val root: View) : P
 
     override fun onShow() = render()
 
+    init {
+        root.findViewById<View>(R.id.overlay_warning).setOnClickListener {
+            FullScreenHelper.openOverlaySettings(activity)
+        }
+    }
+
     override fun onHide() {
         deleteMode = false
     }
@@ -105,6 +111,8 @@ class AlarmsPage(private val activity: MainActivity, private val root: View) : P
         val missingExact = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()
         root.findViewById<View>(R.id.exact_alarm_warning).visibility =
             if (missingExact && alarms.any { it.enabled }) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.overlay_warning).visibility =
+            if (alarms.isNotEmpty() && !FullScreenHelper.canOverlay(activity)) View.VISIBLE else View.GONE
     }
 
     /** « Réveil Travail   Demain » ; répétition affichée si l'alarme est récurrente. */
