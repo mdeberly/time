@@ -197,6 +197,8 @@
         <TextView
             android:id="@+id/minmax"
             style="@style/WidgetMediumLine"
+            android:layout_height="25dp"
+            android:autoSizeMaxTextSize="22sp"
             android:text="↓--°  ↑--°"
             android:textStyle="bold" />
 
