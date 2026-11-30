@@ -27,17 +27,17 @@ jobs:
         with:
           name: HorlogeMeteo-apk
           path: HorlogeMeteo.apk
-      # Publie l'APK : release versionnée (vX.Y) + release « apk » (lien stable vers la dernière version).
-      - name: Publish releases
+      # Publie l'APK dans une release versionnée (vX.Y), marquée « dernière ».
+      # Lien fixe vers la dernière version : …/releases/latest/download/HorlogeMeteo.apk
+      # (pas de release non versionnée : Obtainium la prendrait pour une « pseudo-version »).
+      - name: Publish release
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          NOTES="APK pour Bigme HiBreak S. Lien direct permanent : https://github.com/${{ github.repository }}/releases/download/apk/HorlogeMeteo.apk"
+          NOTES="Horloge Météo v$VERSION pour Bigme HiBreak S. Dernière version : https://github.com/${{ github.repository }}/releases/latest/download/HorlogeMeteo.apk"
+          gh release delete apk --yes --cleanup-tag || true
           gh release delete "v$VERSION" --yes --cleanup-tag || true
           gh release create "v$VERSION" HorlogeMeteo.apk --target "$GITHUB_SHA" \
             --title "Horloge Météo v$VERSION" --notes "$NOTES" --latest
-          gh release delete apk --yes --cleanup-tag || true
-          gh release create apk HorlogeMeteo.apk --target "$GITHUB_SHA" \
-            --title "Horloge Météo (dernière version : v$VERSION)" --notes "$NOTES" --latest=false

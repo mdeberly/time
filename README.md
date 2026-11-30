@@ -49,7 +49,7 @@ Widget Android **4 × 2** noir sur fond blanc, pensé pour écran e-ink :
 ## Installation
 
 1. Télécharger l'APK (lien direct, toujours la dernière version) :
-   https://github.com/mdeberly/time/releases/download/apk/HorlogeMeteo.apk
+   https://github.com/mdeberly/time/releases/latest/download/HorlogeMeteo.apk
    (ou compiler : `./gradlew assembleRelease`).
 2. Copier l'APK sur la HiBreak et l'installer (autoriser les sources inconnues).
 3. Appui long sur l'écran d'accueil → **Widgets** → « Heure, date et météo » → placer en 4 × 2.
